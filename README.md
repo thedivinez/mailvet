@@ -77,6 +77,10 @@ mailvet.Options{
 
 `.github/logo.svg` (and `logo.png`, 512 px) is mailvet's mark: an envelope whose flap is a check mark. `.github/social-preview.jpg` is the repository's link preview (1280 × 640).
 
+## Contributing
+
+Contributions are welcome: a throwaway domain we miss, a real provider we refuse by mistake, or code. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Licence
 
 The code is MIT (see `LICENSE`). The built-in list is the community list, which is CC0 1.0 (public domain); thanks to its maintainers. `extra.txt` holds mailvet's own few additions.
