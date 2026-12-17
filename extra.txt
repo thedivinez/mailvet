@@ -1,0 +1,11 @@
+# mailvet's own additions to the community list: inbox and forwarding services
+# that hand out throwaway addresses and are not (yet) on it. One domain per
+# line; '#' starts a comment. Before adding one, make sure it is not a real
+# provider people keep: a listed domain refuses everyone at it.
+33mail.com
+anonaddy.me
+burnermail.io
+spamgourmet.com
+temp-mail.io
+tempmail.com
+tempmail.dev

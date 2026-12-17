@@ -1,0 +1,42 @@
+# Refreshes the built-in list (blocklist.txt) from the community list once a
+# week, so a new release starts from a recent copy. A Checker fetches the list
+# itself at run time; this only keeps the offline copy fresh. The tests check
+# the new copy as a fetched one is checked, and a list that shrank by half is
+# not committed.
+name: refresh the built-in list
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Fetch the community list
+        env:
+          SOURCE: https://raw.githubusercontent.com/disposable-email-domains/disposable-email-domains/main/disposable_email_blocklist.conf
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-filesize 8388608 "$SOURCE" -o /tmp/upstream.conf
+          before=$(grep -vc '^#' blocklist.txt)
+          { grep '^#' blocklist.txt
+            grep -v '^#' /tmp/upstream.conf | tr 'A-Z' 'a-z' | tr -d ' \t\r' | grep -v '^$' | LC_ALL=C sort -u
+          } > /tmp/blocklist.txt
+          after=$(grep -vc '^#' /tmp/blocklist.txt)
+          echo "domains: $before → $after"
+          if [ "$after" -lt $((before / 2)) ]; then echo "the list shrank by half; not taken"; exit 1; fi
+          mv /tmp/blocklist.txt blocklist.txt
+      - run: go test ./...
+      - name: Commit if it changed
+        run: |
+          if git diff --quiet; then echo "unchanged"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Refresh the built-in list"
+          git push
