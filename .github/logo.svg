@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="mailvet">
+  <defs>
+    <linearGradient id="mv-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14B8A6"/>
+      <stop offset="1" stop-color="#0B4F4A"/>
+    </linearGradient>
+    <clipPath id="mv-env">
+      <rect x="22" y="40" width="78" height="56" rx="10"/>
+    </clipPath>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#mv-bg)"/>
+  <rect x="22" y="40" width="78" height="56" rx="10" fill="#FFFFFF"/>
+  <path d="M18 50 L61 77 L104 50" fill="none" stroke="#0F766E" stroke-width="6" stroke-linejoin="round" opacity="0.3" clip-path="url(#mv-env)"/>
+  <path d="M40 63 L58 80 L104 30" fill="none" stroke="#F59E0B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

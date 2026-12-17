@@ -1,6 +1,10 @@
-# mailvet
+<p align="center">
+  <img src=".github/logo.svg" width="112" height="112" alt="">
+</p>
 
-Tells a person's email address from a throwaway or a fake one, before you open an account for it.
+<h1 align="center">mailvet</h1>
+
+<p align="center">Tells a person's email address from a throwaway or a fake one, before you open an account for it.</p>
 
 It is a Go library, not a service: the checks run inside your program, and the list of throwaway domains keeps itself fresh in the background. Nothing about an address leaves your server.
 
@@ -68,6 +72,10 @@ mailvet.Options{
 	Logger:   slog.Default(),           // every fetch: taken, unchanged, refused and why
 }
 ```
+
+## Logo
+
+`.github/logo.svg` (and `logo.png`, 512 px) is mailvet's mark: an envelope whose flap is a check mark. `.github/social-preview.jpg` is the repository's link preview (1280 × 640).
 
 ## Licence
 
