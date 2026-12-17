@@ -1,5 +1,7 @@
-# Tests and scans on every push and pull request. GitHub-hosted runners only:
-# this repository is public, and a self-hosted runner would run anyone's pull
+# Tests and scans on every push and pull request, on the two Go releases that
+# are supported (their latest patches: what people build with; the go line in
+# go.mod is only the oldest that compiles it). GitHub-hosted runners only: this
+# repository is public, and a self-hosted runner would run anyone's pull
 # request on that machine.
 name: ci
 on:
@@ -9,12 +11,15 @@ permissions:
   contents: read
 jobs:
   test:
+    strategy:
+      matrix:
+        go: [oldstable, stable]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version-file: go.mod
+          go-version: ${{ matrix.go }}
       - run: test -z "$(gofmt -l .)"
       - run: go vet ./...
       - run: go test -race ./...
